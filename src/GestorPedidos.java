@@ -48,4 +48,38 @@ public class GestorPedidos {
         throw new IllegalArgumentException("Pedido #" + id + "Não encontrado");
     }
 
+    public ArrayList<PedidoCompra> listarTodos() {
+        return pedidos;
+    }
+
+    public void aprovarPedido(int id){
+        buscarPorId(id).aprovar();
+    }
+
+    public void receberPedido( int id){
+        buscarPorId(id).receber();
+    }
+
+    //delete
+
+    public void removerPedido( int id){
+        PedidoCompra pedido = buscarPorId(id);
+        if (pedido.getStatus() != StatusPedido.ABERTO){
+            throw new IllegalArgumentException("Só é possível remover pedidos Abertos");
+        }
+        pedidos.remove(pedido);
+    }
+
+    public ArrayList<PedidoCompra> listarPorStatus(StatusPedido status) {
+        ArrayList<PedidoCompra> resultado = new ArrayList<>();
+
+        for (PedidoCompra pedido : pedidos) {
+            if (pedido.getStatus() == status) {
+                resultado.add(pedido);
+            }
+        }
+
+        return resultado;
+    }
+
 }
